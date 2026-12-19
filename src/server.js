@@ -1,13 +1,15 @@
 import dotenv from "dotenv"
 import { app } from "./app.js";
 import { dbConnection } from "./db.js";
+import { verifyEmailConnection } from "./utils/sendMails.js";
 
 dotenv.config()
 
-const PORT = process.env.PORT|5000
+const PORT = process.env.PORT||5000
 
 try {
     await dbConnection()
+    await verifyEmailConnection()
     app.listen(PORT,()=>{
         console.log(`Server is running on port : ${PORT}`)
     })

@@ -1,7 +1,7 @@
 import dotenv from "dotenv"
 import { app } from "./app.js";
 import { dbConnection } from "./db.js";
-import { verifyEmailConnection } from "./utils/sendMails.js";
+import { verifyEmailConnection } from "./services/sendMails.js";
 
 dotenv.config()
 

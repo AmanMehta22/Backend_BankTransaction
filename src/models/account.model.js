@@ -9,6 +9,7 @@ const accountSchema=new mongoose.Schema({
         index:true  //it uses the B+ tree to store structured db by the user
     },
     status:{
+        type:String,
         enum:{
             values:["ACTIVE","FROZEN","CLOSED"],
             message:"status can be either ACTIVE, FROZEN or CLOSED"
@@ -26,5 +27,5 @@ const accountSchema=new mongoose.Schema({
 
 accountSchema.index({user:1,status:1})//compound index
 
-const User=mongoose.model("user",accountSchema)
+const User=mongoose.model("account",accountSchema)
 export{User as accountModel}
